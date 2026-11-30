@@ -153,6 +153,49 @@ anothersqueeze.addEventListener("click", () => {
 
 
 
+const fallbackLetters = [
+    {
+        "id": 1,
+        "category": "happy",
+        "title": "When You're Happy",
+        "emoji": "😊",
+        "color": "#fff0f3",
+        "message": "Hi, Baby ko! ❤️\n\nIf you're reading this, I hope you're having one of those days where everything feels right. Maybe something good happened, you achieved something you've been working hard for, or maybe you're just genuinely happy today.\n\nWhatever the reason is, I want you to know that I'm happy for you too. Seeing you smile, hearing you laugh, and knowing that your heart is at peace are some of my favorite things in this world.\n\nI hope you never feel guilty about being happy, never hold back your laughter, and never forget to enjoy the little things in life.\n\nI wish I could be beside you right now, hugging you tightly and celebrating whatever made you smile today.\n\nAnd please remember, Love, I don't just want to be there when you're sad. I want to be there during your happiest moments, too. I want to celebrate your wins, listen to your stories, and make even the simplest days feel special.\n\nYou deserve all the happiness in this world.\n\nI love you so much! Enjoy your day, my Love. Mwaaa! 💗",
+        "image": "images/photo/happy.jpg",
+        "music": "data/music/vivalavida.mp3"
+    },
+    {
+        "id": 2,
+        "category": "sad",
+        "title": "When You're Sad",
+        "emoji": "🥺",
+        "color": "#eef2ff",
+        "message": "Hi, Baby ko.\n\nI wish I could be there right now to hug you, wipe away your tears, and remind you that everything will be okay. I know there are days when things feel heavy, when you don't feel like smiling, and when you can't even explain why you're sad. And that's okay, my love.\n\nYou don't always have to be happy. You don't have to pretend that everything is fine just to make everyone else comfortable. You are allowed to cry, to feel tired, and to have bad days. Please remember that having a difficult day doesn't make you any less amazing.\n\nIf I could, I'd take away all the things that make you sad. But since I can't always do that, I hope you let me be the person you can run to whenever life gets too overwhelming.\n\nYou don't have to face everything alone. You can tell me what's bothering you, cry on my shoulder, or simply sit beside me without saying anything. I'll still choose to stay.\n\nAnd please, never forget how precious you are to me. Even on days when you don't feel beautiful, strong, or enough, I hope you see yourself through my eyes.\n\nI love you on your happiest days, but I also love you on your saddest ones. Nothing about your bad days will ever make me love you less.\n\nSo take a deep breath, my love. Rest if you need to. Cry if you want to. And whenever you're ready, I'll be right here, cheering for you and reminding you that you're never alone.\n\nSending you the biggest hug in the world. I love you always. ❤️\n\nLove,\nYour favorite person. ♡",
+        "image": "images/photo/sad.jpg",
+        "music": "data/music/nobody.mp3"
+    },
+    {
+        "id": 3,
+        "category": "inlove",
+        "title": "When You're In Love With Me",
+        "emoji": "🥰",
+        "color": "#fff0f5",
+        "message": "Hi, Love!\n\nSo, you're in love with me, huh? Hehehe. I hope you know that I'm the luckiest person because I get to be loved by someone as wonderful as you.\n\nSometimes I wonder how I got so lucky to have you in my life. Out of all the people in this world, somehow, we found each other. And if I had to choose all over again, I'd still choose you. No second thoughts, no hesitation.\n\nI love the little things about you. Your smile, your laugh, the way you talk, the way you get excited about something, and even the little things you probably don't notice about yourself. I swear, even the simplest moments become special when they're with you.\n\nYou make ordinary days feel extraordinary. Just seeing your name pop up on my phone can make me smile like an idiot. Sometimes, I catch myself thinking about you for no reason at all. I guess that's what happens when someone becomes your favorite person.\n\nI want you to know that I'm not just in love with the happy and beautiful parts of you. I'm in love with all of you. Your flaws, your imperfections, your random thoughts, your silly moments, and everything that makes you who you are.\n\nI don't promise that every day will be perfect, but I promise to keep choosing you. I want to grow with you, experience new things with you, laugh with you, and make more memories that we'll look back on someday.\n\nAnd if you ever wonder how much I love you, just remember this: I don't just want you in my good days. I want you in my ordinary days, difficult days, and all the little moments in between.\n\nI'm happy that it's you, Love. It's always going to be you.\n\nI love you endlessly, my favorite girl. ❤️\n\nForever yours. ♡",
+        "image": "images/photo/inlove.jpg",
+        "music": "data/music/red.mp3"
+    },
+    {
+        "id": 4,
+        "category": "insecurity",
+        "title": "When You're Feeling Insecure",
+        "emoji": "🥺",
+        "color": "#fff7ed",
+        "message": "Hi, my Love!\n\nI know there are times when you look at yourself and see things you wish you could change. Maybe you compare yourself to other girls, question your beauty, or feel like you're not good enough. And I wish I could let you borrow my eyes for just a moment so you could see how beautiful you are to me.\n\nI hope you know that you never have to compete with anyone. You don't have to look like someone else, act like someone else, or change yourself just to feel worthy of love. You're already someone worth loving, exactly as you are.\n\nI love your smile, your eyes, your little imperfections, and even the things you sometimes feel insecure about. The things you overthink might be the very things I find adorable about you.\n\nPlease don't be too hard on yourself, okay? You deserve the same kindness and love that you so freely give to others. Don't let one bad mirror day, one unflattering picture, or one negative thought make you forget how special you are.\n\nAnd Love, I want you to remember that my love for you isn't based on how you look on your best days. You don't need to be pretty all the time, dress up for me, or always have everything together. You can show me your messy hair, sleepy face, no-makeup days, and all your imperfect moments. I'll still look at you with the same loving eyes.\n\nI wish I could hug you whenever you start doubting yourself and whisper, \"Baby, you're enough. You've always been enough for me.\"\n\nSo please, don't compare your beauty to someone else's. There's no one else I'd rather have. I don't want a different girl. I want you. The real you, with all your little quirks, flaws, and everything in between.\n\nIf you ever forget how beautiful you are, let me remind you. If you ever doubt your worth, let me remind you how much you mean to me. And if you ever feel like you're not enough, remember that you never have to be perfect to be loved by me.\n\nI love you, my beautiful girl. Always. ❤️\n\nYour biggest admirer,\nYour favorite person. ♡",
+        "image": "images/photo/insecurity.jpg",
+        "music": "data/music/whosays.mp3"
+    }
+];
+
 const loadEnvelopes = async () => {
 
     try {
@@ -169,15 +212,12 @@ const loadEnvelopes = async () => {
 
     } catch (error) {
 
-        console.error("Envelope Error:", error);
+        console.warn("Envelope Fetch Warning (using fallback letters for local file access):", error);
 
-        envelopecontainer.innerHTML = `
-            <div class="no-envelopes">
-                <span>💔</span>
-                <h3>Something went wrong</h3>
-                <p>Unable to load your letters. Please try again.</p>
-            </div>
-        `;
+        // Fallback to local letters when opened via file:// protocol
+        allLetters = fallbackLetters;
+
+        renderEnvelopes();
 
     }
 

@@ -573,7 +573,7 @@ body {
     color: #76515e;
     text-align: left;
     line-height: 1.7;
-    white-space: normal;
+    white-space: pre-line;
     overflow-wrap: anywhere;
     margin-top: 15px;
 }

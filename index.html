@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Secret Code 💌 | Read This When You Need Me</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        background-color: #fff9f5;
+        font-family: "Nunito", sans-serif;
+        background-image:
+          radial-gradient(rgba(251, 113, 133, 0.12) 1.5px, transparent 0),
+          radial-gradient(rgba(254, 205, 211, 0.22) 1.5px, transparent 0);
+        background-size: 24px 24px;
+        background-position: 0 0, 12px 12px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        color: #4a3f3d;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Floating Ambient Background Elements */
+      .bg-decor {
+        position: fixed;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.6;
+      }
+      .bg-heart-1 {
+        top: 10%;
+        left: 7%;
+        font-size: 26px;
+        animation: floatSlow 6s ease-in-out infinite;
+      }
+      .bg-heart-2 {
+        bottom: 12%;
+        left: 8%;
+        font-size: 22px;
+        animation: floatSlow 7s ease-in-out infinite 1s;
+      }
+      .bg-heart-3 {
+        top: 14%;
+        right: 8%;
+        font-size: 24px;
+        animation: floatSlow 5.5s ease-in-out infinite 0.5s;
+      }
+      .bg-heart-4 {
+        bottom: 14%;
+        right: 9%;
+        font-size: 28px;
+        animation: floatSlow 8s ease-in-out infinite 2s;
+      }
+
+      @keyframes floatSlow {
+        0%, 100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-14px) rotate(6deg);
+        }
+      }
+
+      /* Top Navigation matching readthis.html */
+      .Nav-container {
+        display: flex;
+        justify-content: center;
+        padding: 20px 12px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .Nav-div {
+        border: solid 1.5px #fbcfe8;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        border-radius: 50px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 20px;
+        gap: 8px;
+        font-size: 14px;
+        box-shadow: 0 4px 15px rgba(251, 113, 133, 0.08);
+      }
+
+      .Nav-div span {
+        color: rgb(243, 99, 123);
+        font-weight: 800;
+      }
+
+      .Nav-div svg {
+        color: #f472b6;
+        stroke: #f472b6;
+        fill: #f472b6;
+        filter: drop-shadow(0 0 4px rgba(244, 114, 182, 0.5));
+      }
+
+      /* Main Centered Login Section */
+      .login-wrapper {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 16px 40px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .login-card {
+        border: 2px solid pink;
+        background-color: #ffffff;
+        border-radius: 30px;
+        box-shadow:
+          0 12px 35px rgba(251, 113, 133, 0.12),
+          0 1px 3px rgba(0, 0, 0, 0.03);
+        max-width: 440px;
+        width: 100%;
+        padding: 30px 24px 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        position: relative;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      /* Cute Pocket Tag matching original style */
+      .pocket {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #ffeced;
+        border-radius: 50px;
+        padding: 6px 18px;
+        gap: 8px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        color: #e11d48;
+      }
+
+      .pocket svg {
+        height: 13px;
+        width: 13px;
+        color: #f59e0b;
+        fill: #f59e0b;
+      }
+
+      /* Headings */
+      .card-header {
+        text-align: center;
+      }
+
+      .card-header h1 {
+        font-size: 28px;
+        font-weight: 800;
+        color: #4a3f3d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .card-header h1 svg {
+        color: #fb7185;
+        fill: #ffe4e6;
+      }
+
+      .card-header p {
+        font-size: 14px;
+        color: #8c7873;
+        margin-top: 6px;
+        font-weight: 600;
+      }
+
+      /* Sticky Handwritten Hint Note matching .subtxt-header */
+      .sticky-hint {
+        border: solid 2px rgb(239, 246, 32);
+        background-color: rgb(254, 250, 205);
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 18px;
+        border-radius: 18px;
+        font-family: "Caveat", cursive;
+        transform: rotate(-1.5deg);
+        box-shadow: 0 4px 10px rgba(234, 179, 8, 0.15);
+        color: #713f12;
+        width: 92%;
+        text-align: center;
+        line-height: 1.3;
+      }
+
+      /* Date Code Input Area */
+      .code-input-container {
+        position: relative;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 6px;
+      }
+
+      /* Invisible input for native keyboard & focus */
+      .native-input {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        z-index: 5;
+        cursor: pointer;
+      }
+
+      .code-display-group {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+        padding: 6px;
+        border-radius: 16px;
+        transition: background-color 0.2s ease;
+      }
+
+      .code-segment {
+        display: flex;
+        gap: 5px;
+      }
+
+      .code-divider {
+        font-size: 24px;
+        font-weight: 800;
+        color: #f472b6;
+        user-select: none;
+        padding: 0 2px;
+      }
+
+      .digit-box {
+        width: 38px;
+        height: 52px;
+        border: 2px solid #fecdd3;
+        background-color: #fffafb;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        font-weight: 800;
+        color: #e11d48;
+        box-shadow: inset 0 2px 4px rgba(251, 113, 133, 0.05);
+        transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        position: relative;
+        user-select: none;
+      }
+
+      .digit-box.filled {
+        border-color: #fb7185;
+        background-color: #ffffff;
+        box-shadow: 0 4px 12px rgba(251, 113, 133, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .digit-box.active {
+        border-color: #e11d48;
+        box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.2);
+        background-color: #ffffff;
+      }
+
+      .digit-box .dot-placeholder {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #fbcfe8;
+      }
+
+      /* Prompt tip under boxes */
+      .type-hint {
+        font-size: 12px;
+        color: #b0a3a0;
+        font-weight: 600;
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .type-hint svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      /* Clear / Reset Action */
+      .clear-action {
+        background: none;
+        border: none;
+        color: #fb7185;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 10px;
+        border-radius: 20px;
+        transition: all 0.2s ease;
+        margin-top: -4px;
+      }
+
+      .clear-action:hover {
+        background-color: #fff1f2;
+        color: #e11d48;
+      }
+
+      .clear-action svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      /* Error / Feedback Message */
+      .feedback-msg {
+        min-height: 24px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #e11d48;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        opacity: 0;
+        transform: translateY(-4px);
+        transition: all 0.25s ease;
+        width: 100%;
+      }
+
+      .feedback-msg.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .feedback-msg.success {
+        color: #059669;
+      }
+
+      /* Primary Action Unlock Button matching .emergencyhug style */
+      .unlock-btn {
+        width: 100%;
+        height: 54px;
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: none;
+        border-radius: 20px;
+        font-size: 16px;
+        font-weight: 800;
+        font-family: "Nunito", sans-serif;
+        background-color: #fb7185;
+        color: white;
+        cursor: pointer;
+        transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+        box-shadow: 0 6px 18px rgba(251, 113, 133, 0.35);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .unlock-btn:hover {
+        background-color: #e11d48;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(225, 29, 72, 0.4);
+      }
+
+      .unlock-btn:active {
+        transform: translateY(1px);
+      }
+
+      .unlock-btn svg {
+        width: 20px;
+        height: 20px;
+        fill: white;
+        stroke: white;
+      }
+
+      .unlock-btn.success {
+        background-color: #10b981 !important;
+        box-shadow: 0 8px 22px rgba(16, 185, 129, 0.4) !important;
+      }
+
+      /* Shake animation for incorrect code */
+      .shake {
+        animation: shakeAnim 0.45s ease-in-out;
+      }
+
+      @keyframes shakeAnim {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-9px); }
+        40% { transform: translateX(9px); }
+        60% { transform: translateX(-6px); }
+        80% { transform: translateX(6px); }
+      }
+
+      /* Confetti / Burst particles */
+      .particle {
+        position: fixed;
+        pointer-events: none;
+        font-size: 20px;
+        animation: burst 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        z-index: 1000;
+      }
+
+      @keyframes burst {
+        0% {
+          transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+          opacity: 1;
+        }
+        70% {
+          opacity: 1;
+        }
+        100% {
+          transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(var(--rot));
+          opacity: 0;
+        }
+      }
+
+      /* Footer note */
+      .login-footer {
+        font-size: 12px;
+        color: #a89f9d;
+        text-align: center;
+        margin-top: 2px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .login-footer svg {
+        width: 13px;
+        height: 13px;
+        color: #f43f5e;
+        fill: #f43f5e;
+      }
+
+      @media (max-width: 480px) {
+        .login-card {
+          padding: 24px 18px 26px;
+          border-radius: 24px;
+        }
+        .card-header h1 {
+          font-size: 24px;
+        }
+        .digit-box {
+          width: 32px;
+          height: 46px;
+          font-size: 20px;
+          border-radius: 10px;
+        }
+        .code-divider {
+          font-size: 18px;
+        }
+        .sticky-hint {
+          font-size: 18px;
+          width: 96%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Floating Background Decor -->
+    <div class="bg-decor bg-heart-1">🌸</div>
+    <div class="bg-decor bg-heart-2">✨</div>
+    <div class="bg-decor bg-heart-3">💖</div>
+    <div class="bg-decor bg-heart-4">💌</div>
+
+    <!-- Navigation Bar matching readthis.html -->
+    <nav class="Nav-container">
+      <div class="Nav-div">
+        <i data-lucide="heart"></i>For <span> My Favorite Person</span>
+      </div>
+    </nav>
+
+    <!-- Main Login Card -->
+    <div class="login-wrapper">
+      <div class="login-card" id="loginCard">
+        <!-- Pocket Tag -->
+        <div class="pocket">
+          <i data-lucide="sparkles"></i>SECRET PASSCODE<i data-lucide="sparkles"></i>
+        </div>
+
+        <!-- Header -->
+        <div class="card-header">
+          <h1>Enter Our Date <i data-lucide="key-round"></i></h1>
+          <p>This special place is locked just for the two of us</p>
+        </div>
+
+        <!-- Tilted Handwritten Sticky Note -->
+        <div class="sticky-hint">
+          "The day our beautiful story began... 🤍 (MM/DD/YYYY)"
+        </div>
+
+        <!-- Date Code Input Container -->
+        <div class="code-input-container">
+          <!-- Hidden native input to trigger keyboard on mobile/desktop -->
+          <input
+            type="tel"
+            id="nativeCodeInput"
+            class="native-input"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="8"
+            autocomplete="off"
+            autofocus
+            aria-label="Enter date code"
+          />
+
+          <!-- 8-Digit Segmented Date Display: [MM] / [DD] / [YYYY] -->
+          <div class="code-display-group" id="codeDisplayGroup" title="Click or tap to enter date">
+            <!-- Month -->
+            <div class="code-segment">
+              <div class="digit-box active" data-index="0"><span class="dot-placeholder"></span></div>
+              <div class="digit-box" data-index="1"><span class="dot-placeholder"></span></div>
+            </div>
+            <div class="code-divider">/</div>
+            <!-- Day -->
+            <div class="code-segment">
+              <div class="digit-box" data-index="2"><span class="dot-placeholder"></span></div>
+              <div class="digit-box" data-index="3"><span class="dot-placeholder"></span></div>
+            </div>
+            <div class="code-divider">/</div>
+            <!-- Year -->
+            <div class="code-segment">
+              <div class="digit-box" data-index="4"><span class="dot-placeholder"></span></div>
+              <div class="digit-box" data-index="5"><span class="dot-placeholder"></span></div>
+              <div class="digit-box" data-index="6"><span class="dot-placeholder"></span></div>
+              <div class="digit-box" data-index="7"><span class="dot-placeholder"></span></div>
+            </div>
+          </div>
+
+          <div class="type-hint">
+            <i data-lucide="keyboard"></i> Tap the boxes to type
+          </div>
+        </div>
+
+        <!-- Reset Button -->
+        <button type="button" class="clear-action" id="clearBtn">
+          <i data-lucide="rotate-ccw"></i> Clear code
+        </button>
+
+        <!-- Feedback & Error Message -->
+        <div class="feedback-msg" id="feedbackMsg">
+          <i data-lucide="info"></i>
+          <span id="feedbackText"></span>
+        </div>
+
+        <!-- Big Unlock Button -->
+        <button type="button" class="unlock-btn" id="unlockBtn">
+          <i data-lucide="heart"></i> Open My Letters
+        </button>
+
+        <!-- Footer -->
+        <div class="login-footer">
+          Made with all my love for you <i data-lucide="heart"></i>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      lucide.createIcons();
+
+      // Secret codes:
+      // Primary: 12262025 (12/26/2025)
+      // Fallback: 122625 (6-digit shortcut)
+      const VALID_CODES = ["12262025", "122625"];
+      const MAX_DIGITS = 8;
+      let isUnlocking = false;
+
+      const nativeInput = document.getElementById("nativeCodeInput");
+      const digitBoxes = document.querySelectorAll(".digit-box");
+      const feedbackMsg = document.getElementById("feedbackMsg");
+      const feedbackText = document.getElementById("feedbackText");
+      const loginCard = document.getElementById("loginCard");
+      const unlockBtn = document.getElementById("unlockBtn");
+      const clearBtn = document.getElementById("clearBtn");
+      const codeDisplayGroup = document.getElementById("codeDisplayGroup");
+
+      // Focus input on page load and on box clicks
+      function focusInput() {
+        if (!isUnlocking) {
+          nativeInput.focus();
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", focusInput);
+      codeDisplayGroup.addEventListener("click", focusInput);
+
+      // Keep boxes in sync with input
+      function updateDisplay() {
+        const val = nativeInput.value;
+        digitBoxes.forEach((box, idx) => {
+          if (idx < val.length) {
+            box.textContent = val[idx];
+            box.classList.add("filled");
+            box.classList.remove("active");
+          } else if (idx === val.length) {
+            box.innerHTML = '<span class="dot-placeholder"></span>';
+            box.classList.remove("filled");
+            box.classList.add("active");
+          } else {
+            box.innerHTML = '<span class="dot-placeholder"></span>';
+            box.classList.remove("filled", "active");
+          }
+        });
+      }
+
+      nativeInput.addEventListener("input", (e) => {
+        if (isUnlocking) return;
+        // Strip non-digits
+        const cleaned = nativeInput.value.replace(/\D/g, "").slice(0, MAX_DIGITS);
+        nativeInput.value = cleaned;
+        hideFeedback();
+        updateDisplay();
+
+        // Auto-check once 8 digits entered
+        if (cleaned.length === MAX_DIGITS) {
+          setTimeout(verifyCode, 150);
+        }
+      });
+
+      function clearCode() {
+        if (isUnlocking) return;
+        nativeInput.value = "";
+        hideFeedback();
+        updateDisplay();
+        focusInput();
+      }
+
+      clearBtn.addEventListener("click", clearCode);
+
+      function showFeedback(message, isSuccess = false) {
+        feedbackText.textContent = message;
+        feedbackMsg.className = "feedback-msg show" + (isSuccess ? " success" : "");
+        lucide.createIcons();
+      }
+
+      function hideFeedback() {
+        feedbackMsg.className = "feedback-msg";
+      }
+
+      // Heart confetti burst
+      function triggerCelebration() {
+        const icons = ["💖", "💕", "🌸", "💌", "✨", "🤍", "🥰"];
+        const rect = unlockBtn.getBoundingClientRect();
+        const originX = rect.left + rect.width / 2;
+        const originY = rect.top + rect.height / 2;
+
+        for (let i = 0; i < 28; i++) {
+          const particle = document.createElement("div");
+          particle.className = "particle";
+          particle.textContent = icons[Math.floor(Math.random() * icons.length)];
+
+          const angle = Math.random() * 2 * Math.PI;
+          const distance = 80 + Math.random() * 180;
+          const dx = `${Math.cos(angle) * distance}px`;
+          const dy = `${Math.sin(angle) * distance}px`;
+          const rot = `${(Math.random() - 0.5) * 360}deg`;
+
+          particle.style.left = `${originX}px`;
+          particle.style.top = `${originY}px`;
+          particle.style.setProperty("--dx", dx);
+          particle.style.setProperty("--dy", dy);
+          particle.style.setProperty("--rot", rot);
+
+          document.body.appendChild(particle);
+          setTimeout(() => particle.remove(), 1200);
+        }
+      }
+
+      // Verify code
+      function verifyCode() {
+        if (isUnlocking) return;
+
+        const entered = nativeInput.value;
+
+        if (entered.length === 0) {
+          showFeedback("I-type mo muna yung date natin love! 💌");
+          focusInput();
+          return;
+        }
+
+        if (VALID_CODES.includes(entered)) {
+          // Success!
+          isUnlocking = true;
+          nativeInput.blur();
+          showFeedback("Tamang date! Welcome home my love... 💖", true);
+
+          // Change button UI
+          unlockBtn.classList.add("success");
+          unlockBtn.innerHTML = '<i data-lucide="lock-open"></i> Access Granted! Opening...';
+          lucide.createIcons();
+
+          triggerCelebration();
+
+          // Save unlock state
+          try {
+            sessionStorage.setItem("readthis_auth", "true");
+            localStorage.setItem("last_unlocked", new Date().toISOString());
+          } catch (e) {
+            console.warn(e);
+          }
+
+          // Smooth redirect to main page (readthis.html)
+          setTimeout(() => {
+            window.location.href = "readthis.html";
+          }, 1100);
+        } else {
+          // Incorrect code
+          loginCard.classList.remove("shake");
+          void loginCard.offsetWidth; // trigger reflow
+          loginCard.classList.add("shake");
+
+          showFeedback("Oops, hindi yan yung date natin love! Hint: 12/26/2025 ❤️");
+
+          // Reset code after shake
+          setTimeout(() => {
+            nativeInput.value = "";
+            updateDisplay();
+            focusInput();
+          }, 700);
+        }
+      }
+
+      unlockBtn.addEventListener("click", verifyCode);
+
+      // Keyboard physical input / Enter / Escape support
+      window.addEventListener("keydown", (e) => {
+        if (isUnlocking) return;
+
+        if (e.key === "Enter") {
+          verifyCode();
+        } else if (e.key === "Escape") {
+          clearCode();
+        } else {
+          focusInput();
+        }
+      });
+
+      // Paste support (strips formatting like 12/26/2025)
+      window.addEventListener("paste", (e) => {
+        if (isUnlocking) return;
+        const pasted = (e.clipboardData || window.clipboardData).getData("text");
+        const digits = pasted.replace(/\D/g, "").slice(0, MAX_DIGITS);
+        if (digits) {
+          nativeInput.value = digits;
+          hideFeedback();
+          updateDisplay();
+          if (digits.length === MAX_DIGITS) {
+            setTimeout(verifyCode, 150);
+          }
+        }
+      });
+
+      // Initialize
+      updateDisplay();
+      focusInput();
+    </script>
+  </body>
+</html>
