@@ -471,13 +471,16 @@ body {
 .letter-modal {
     position: fixed;
     inset: 0;
-    background: rgba(60, 30, 40, 0.50);
+    background: rgba(40, 20, 30, 0.60);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     display: none;
     align-items: center;
     justify-content: center;
     z-index: 9999;
     padding: 20px;
     box-sizing: border-box;
+    cursor: pointer;
 }
 
 .letter-modal.active {
@@ -485,11 +488,12 @@ body {
 }
 
 .letter-modal-content {
+    cursor: default;
     position: relative;
     width: 100%;
     max-width: 480px;
     max-height: 85vh;
-    padding: 30px 25px;
+    padding: 30px 25px 24px;
     box-sizing: border-box;
     background: linear-gradient(145deg, #fff0f5, #ffe4ec);
     border: 2px solid #ffc1d6;
@@ -502,6 +506,44 @@ body {
     scrollbar-width: thin;
     scrollbar-color: #f3a5bd transparent;
     animation: letterOpen 0.3s ease;
+}
+
+.close-envelope-btn {
+    width: 100%;
+    max-width: 260px;
+    margin: 22px auto 6px;
+    height: 48px;
+    padding: 10px 24px;
+    background-color: #fb7185;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: "Nunito", sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 5px 16px rgba(251, 113, 133, 0.35);
+    transition: all 0.25s ease;
+}
+
+.close-envelope-btn:hover {
+    background-color: #e11d48;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(225, 29, 72, 0.4);
+}
+
+.close-envelope-btn:active {
+    transform: translateY(1px);
+}
+
+.close-envelope-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: white;
 }
 
 #letterClose {

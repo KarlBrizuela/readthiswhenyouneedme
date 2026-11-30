@@ -20,6 +20,7 @@ const letterBody = document.getElementById("letterBody");
 
 const letterModal = document.getElementById("letterModal");
 const letterClose = document.getElementById("letterClose");
+const closeEnvelopeBtn = document.getElementById("closeEnvelopeBtn");
 
 const envelopeSearch = document.getElementById("envelopeSearch");
 const envelopeFilters = document.getElementById("envelopeFilters");
@@ -324,6 +325,7 @@ const renderEnvelopes = () => {
           
 
             letterModal.classList.add("active");
+            lucide.createIcons();
 
 
             
@@ -419,12 +421,55 @@ resetFilters.addEventListener("click", () => {
 
 
 
-letterClose.addEventListener("click", () => {
-
+const closeLetterModal = () => {
     letterModal.classList.remove("active");
-
     stopLetterMusic();
+};
 
+letterClose.addEventListener("click", closeLetterModal);
+
+if (closeEnvelopeBtn) {
+    closeEnvelopeBtn.addEventListener("click", closeLetterModal);
+}
+
+// Close letter modal when clicking outside of the content
+letterModal.addEventListener("click", (event) => {
+    if (event.target === letterModal) {
+        closeLetterModal();
+    }
+});
+
+const letterModalContent = document.querySelector(".letter-modal-content");
+if (letterModalContent) {
+    letterModalContent.addEventListener("click", (event) => {
+        event.stopPropagation();
+    });
+}
+
+// Close emergency hug modal when clicking outside
+hugmodal.addEventListener("click", (event) => {
+    if (event.target === hugmodal) {
+        hugmodal.classList.remove("active");
+    }
+});
+
+const hugmodalContent = document.querySelector(".hugmodal-content");
+if (hugmodalContent) {
+    hugmodalContent.addEventListener("click", (event) => {
+        event.stopPropagation();
+    });
+}
+
+// Close modals when Escape key is pressed
+window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        if (letterModal.classList.contains("active")) {
+            closeLetterModal();
+        }
+        if (hugmodal.classList.contains("active")) {
+            hugmodal.classList.remove("active");
+        }
+    }
 });
 
 
