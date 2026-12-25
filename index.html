@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -547,7 +548,9 @@
             <div class="code-divider">/</div>
             <!-- Day -->
             <div class="code-segment">
-              <div class="digit-box" data-index="2"><span class="dot-placeholder"></span></div>
+              <div class="digit-box">
+                <span class="dot-placeholder"></span>
+              </div>
               <div class="digit-box" data-index="3"><span class="dot-placeholder"></span></div>
             </div>
             <div class="code-divider">/</div>
@@ -591,10 +594,6 @@
     <script>
       lucide.createIcons();
 
-      // Secret codes:
-      // Primary: 12262025 (12/26/2025)
-      // Fallback: 122625 (6-digit shortcut)
-      const VALID_CODES = ["12262025"];
       const MAX_DIGITS = 8;
       let isUnlocking = false;
 
@@ -699,8 +698,8 @@
         }
       }
 
-      // Verify code
-      function verifyCode() {
+      // Verify code through the backend
+      async function verifyCode() {
         if (isUnlocking) return;
 
         const entered = nativeInput.value;
@@ -711,45 +710,67 @@
           return;
         }
 
-        if (VALID_CODES.includes(entered)) {
-          // Success!
-          isUnlocking = true;
-          nativeInput.blur();
-          showFeedback("Tamang date! Welcome home my love... 💖", true);
+        try {
+          const response = await fetch("/api/verify-code", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              code: entered
+            })
+          });
 
-          // Change button UI
-          unlockBtn.classList.add("success");
-          unlockBtn.innerHTML = '<i data-lucide="lock-open"></i> Access Granted! Opening...';
-          lucide.createIcons();
-
-          triggerCelebration();
-
-          // Save unlock state
-          try {
-            sessionStorage.setItem("readthis_auth", "true");
-            localStorage.setItem("last_unlocked", new Date().toISOString());
-          } catch (e) {
-            console.warn(e);
+          if (!response.ok) {
+            throw new Error("Server request failed");
           }
 
-          // Smooth redirect to main page (readthis.html)
-          setTimeout(() => {
-            window.location.href = "readthis.html";
-          }, 1100);
-        } else {
-          // Incorrect code
-          loginCard.classList.remove("shake");
-          void loginCard.offsetWidth; // trigger reflow
-          loginCard.classList.add("shake");
+          const result = await response.json();
 
-          showFeedback("Oops, hindi yan yung date natin love! ");
+          if (result.success) {
+            // Success!
+            isUnlocking = true;
+            nativeInput.blur();
+            showFeedback("Tamang date! Welcome home my love... 💖", true);
 
-          // Reset code after shake
-          setTimeout(() => {
-            nativeInput.value = "";
-            updateDisplay();
-            focusInput();
-          }, 700);
+            // Change button UI
+            unlockBtn.classList.add("success");
+            unlockBtn.innerHTML = '<i data-lucide="lock-open"></i> Access Granted! Opening...';
+            lucide.createIcons();
+
+            triggerCelebration();
+
+            // Save unlock state
+            try {
+              sessionStorage.setItem("readthis_auth", "true");
+              localStorage.setItem("last_unlocked", new Date().toISOString());
+            } catch (e) {
+              console.warn(e);
+            }
+
+            // Smooth redirect to main page (readthis.html)
+            setTimeout(() => {
+              window.location.href = "readthis.html";
+            }, 1100);
+          } else {
+            // Incorrect code
+            loginCard.classList.remove("shake");
+            void loginCard.offsetWidth; // trigger reflow
+            loginCard.classList.add("shake");
+
+            showFeedback("Oops, hindi yan yung date natin love! ");
+
+            // Reset code after shake
+            setTimeout(() => {
+              nativeInput.value = "";
+              updateDisplay();
+              focusInput();
+            }, 700);
+          }
+        } catch (error) {
+          console.error("Code verification failed:", error);
+          showFeedback("Unable to verify the code. Please try again.");
+          focusInput();
         }
       }
 
